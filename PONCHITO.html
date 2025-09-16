@@ -7,12 +7,10 @@
   <title>Don Poncho | Menú Fresco</title>
   <meta name="description" content="Menú móvil fresco con combos, voz es-MX, personaje Don Poncho, botón de transferencia y logo propio." />
 
-  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
 
-  <!-- Preload del logo -->
   <link rel="preload" href="DonPoncho.png" as="image">
 
   <style>
@@ -43,7 +41,6 @@
     .chip{border:0;border-radius:999px;padding:.5rem .8rem;background:linear-gradient(135deg,var(--brand2),#ffd29a);color:#3b3b3b;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(244,162,97,.35)}
     .chip.alt{background:linear-gradient(135deg,var(--red),#ff7a85);color:#fff;box-shadow:0 8px 22px rgba(230,57,70,.35)}
 
-    /* Botón de transferencia / tarjeta */
     .paybtn{
       display:flex;align-items:center;gap:.6rem;
       padding:.6rem .8rem;border-radius:14px;border:1px solid #dbe0e6;
@@ -66,22 +63,21 @@
     .pillprice{display:inline-block;padding:.3rem .75rem;border-radius:10px;background:linear-gradient(135deg,var(--brand2),#ffd29a);color:#3b3b3b;font-weight:1000;box-shadow:0 6px 18px rgba(244,162,97,.35)}
 
     nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-top:1px solid #e0e2e5}
-    .tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+    .tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)} /* <-- Modificado a 6 columnas */
     .tab{padding:10px 4px;text-align:center;color:var(--muted);font-size:.85rem;font-weight:700;border:0;background:none;cursor:pointer}
     .tab b{display:block;font-size:1.25rem;margin-bottom:2px}
     .tab.active{color:var(--green);text-shadow:0 0 14px rgba(42,157,143,.25)}
+    .tab-link{text-decoration:none} /* <-- Estilo para el nuevo enlace */
 
     .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#22313a;border:1px solid #dbe0e6;color:#fff;padding:.8rem 1rem;border-radius:12px;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .25s}
     .toast.show{opacity:1}
 
-    /* Don Poncho SVG (personaje) */
     .dp{position:fixed;right:10px;bottom:122px;width:92px;height:120px;z-index:60;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(44,62,80,.25))}
     .dp svg{width:100%;height:100%;animation:float 3.4s ease-in-out infinite}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
     .dp.tilt svg #sombrero{animation:tilt .5s ease}
     @keyframes tilt{0%{transform:rotate(0deg)}50%{transform:rotate(-10deg)}100%{transform:rotate(0deg)}}
 
-    /* Sheet */
     .sheet{position:fixed;inset:0;display:none}
     .sheet.show{display:block}
     .shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
@@ -114,8 +110,6 @@
     <div class="wrap" id="promoRow" style="padding-top:8px;display:flex;gap:.6rem;overflow:auto;">
       <button class="chip" id="promosBtn">Promos</button>
       <button class="chip alt" id="ofertazo">Ofertazo</button>
-
-      <!-- Botón de transferencia / copiar cuenta -->
       <button class="paybtn" id="copyAcct"
         title="Copiar cuenta Inbursa de Don Poncho"
         aria-label="Copiar cuenta bancaria para transferencia a Don Poncho">
@@ -123,7 +117,7 @@
         <span>
           <b>Copiar cuenta</b>
           <span class="acct">0361 8050 0612 6276 18</span>
-          <span class="sub">Transferencia · Inbursa · ALBERTO CASTILLO</span>
+          <span class="sub">Transferencia · Inbursa · Alfonso CASTILLO</span>
         </span>
         <span aria-hidden="true">📋</span>
       </button>
@@ -141,10 +135,13 @@
       <button class="tab" data-cat="bebidas"><b>🥤</b>Bebidas</button>
       <button class="tab" data-cat="cafe"><b>☕</b>Café</button>
       <button class="tab" data-cat="combo"><b>🎲</b>Combo</button>
+      <a href="VentaLibroTESCI.html" class="tab-link tab">
+        <b>📚</b>
+        Libros
+      </a>
     </div>
   </nav>
 
-  <!-- Don Poncho (SVG personaje) -->
   <div class="dp" id="donponcho" title="Don Poncho">
     <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-label="Personaje Don Poncho">
       <g id="sombrero"><ellipse cx="60" cy="38" rx="48" ry="12" fill="#7a5230"/><path d="M20 38 Q60 5 100 38 Z" fill="#a86e3d"/><rect x="45" y="33" width="30" height="10" fill="#e76f51"/></g>
@@ -157,7 +154,6 @@
     </svg>
   </div>
 
-  <!-- Sheet -->
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" aria-hidden="true">
     <div class="shade" id="shade"></div>
     <div class="panel">
@@ -178,15 +174,12 @@
   </section>
 
   <script>
-    // ==== Cuenta bancaria para copiar ====
     const ACCOUNT = {
       numberPretty: '0361 8050 0612 6276 18',
       numberRaw: '036180500612627618',
       bank: 'Banco Inbursa',
       holder: 'ALBERTO CASTILLO'
     };
-
-    // ===== Datos =====
     const MENU = [
       {cat:'antojitos', name:'Taco', desc:'Queso opcional', price:25, alt:28},
       {cat:'antojitos', name:'Gorditas', desc:'Sencilla o con queso', price:35, alt:40},
@@ -205,8 +198,6 @@
       {cat:'cafe', name:'Café Americano', desc:'Caliente y recién hecho', price:17},
       {cat:'cafe', name:'Cappuccino', desc:'Espumoso y cremoso', price:25},
     ];
-
-    // ===== Estado / utils =====
     let active='all', current=null; const fxOn=true;
     const $ = s => document.querySelector(s); const $$ = s => [...document.querySelectorAll(s)];
     const money = n => n==null ? '—' : `${Number(n).toFixed(2)} pejecoins`;
@@ -217,8 +208,6 @@
     let ac; function ctx(){ return ac||(ac=new (window.AudioContext||window.webkitAudioContext)()) }
     function beep(freq=520,dur=.05){ try{ const a=ctx(); const o=a.createOscillator(); const g=a.createGain(); o.type='triangle'; o.frequency.value=freq; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001,a.currentTime); g.gain.exponentialRampToValueAtTime(.22,a.currentTime+.01); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+dur); o.start(); o.stop(a.currentTime+dur+0.02);}catch{} }
     function speak(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang='es-MX'; u.rate=1.02; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch{} }
-
-    // Don Poncho: líneas
     const DP = {
       welcome:['Pásele, pásele, ¿qué le servimos, jefe?','¡Quiúbole! Hoy andamos al tiro. ¿Taco o huarache?','Si quiere combo, yo se lo armo en corto.'],
       antojitos:['Antojito sabroso, garantizado.','Ese huarache con quesito queda chulo de bonito.','Doble tortilla pa’ que amarre, joven.'],
@@ -233,8 +222,6 @@
       bankFail: () => `Ups, hay que permitir copiar. Intente de nuevo, joven.`
     };
     function poncho(line){ toast(`Don Poncho: ${line}`); speak(`Don Poncho dice: ${line}`); if(fxOn) beep(); }
-
-    // Copiar cuenta
     async function copyText(t){
       try{ await navigator.clipboard.writeText(t); return true; }
       catch{
@@ -248,8 +235,6 @@
       poncho(ok?DP.bankOK():DP.bankFail());
       if(ok && fxOn) confetti(innerWidth/2, innerHeight*.75);
     });
-
-    // Don Poncho click
     const dp = $('#donponcho');
     dp.addEventListener('click', ()=>{
       dp.classList.add('tilt');
@@ -258,8 +243,6 @@
       setTimeout(()=> dp.classList.remove('tilt'), 520);
       if(fxOn) confetti(innerWidth-60, innerHeight-140);
     });
-
-    // Listado
     function paint(){
       if(active==='combo'){ return renderCombo(); }
       const q=$('#q').value.trim().toLowerCase();
@@ -276,8 +259,6 @@
       });
       if(!items.length) box.innerHTML='<div class="meta" style="text-align:center;padding:1rem 0">No hay coincidencias</div>';
     }
-
-    // Combo
     const TIERS=[{id:'eco',name:'Económico'},{id:'full',name:'Llenador'}];
     function renderCombo(){
       const box=$('#list'); box.innerHTML='';
@@ -318,8 +299,6 @@
       el.innerHTML=`<div class="icon">${label==='Base'?'🌮':label==='Bebida'?'🥤':'✨'}</div><div style="flex:1"><div style="font-weight:900">${label}: ${item?.name||'—'}</div><div class="meta">${item?.desc||''}${item?(item._useAlt?' · c/Q':''):''}</div></div><div class="pillprice">${money(price)}</div><button data-role="swap" data-role-type="${label}" class="btn alt" style="height:36px;margin-left:8px;">Cambiar</button>`;
       return el;
     }
-
-    // Sheet
     const sheet=$('#sheet');
     function openSheet(item,ev){
       current=item;
@@ -335,15 +314,11 @@
     $('#close').addEventListener('click', closeSheet);
     $('#add').addEventListener('click', ()=>{ toast(`Anotado: ${current?.name||'Producto'}`); poncho(DP.upsell(current?.name||'producto')); poncho(DP.close($('#sPrice').textContent)); closeSheet(); });
     $('#say').addEventListener('click', ()=> speak(`${current?.name||''}. ${current?.desc||''}. Precio ${moneyForSpeech(current?.price)}`));
-
-    // Tabs y promos
     function setCat(c){ active=c; paint(); $$('.tab').forEach(x=> x.classList.toggle('active', x.dataset.cat===c)); if(c==='antojitos') poncho(DP.antojitos[0]); else if(c==='bebidas') poncho(DP.bebidas[0]); else if(c==='cafe') poncho(DP.cafe[0]); else if(c==='combo') poncho(DP.combo[0]); else poncho(DP.welcome[0]); }
     $('#q').addEventListener('input', paint);
     $$('.tab').forEach(b=> b.addEventListener('click', e=> setCat(e.currentTarget.dataset.cat)));
     $('#promosBtn')?.addEventListener('click', ()=>{ active='promos'; paint(); poncho(DP.promos[0]); });
     $('#ofertazo').addEventListener('click', ()=>{ toast('Ofertazo activo'); poncho('Hoy sí nos lucimos, patrón.'); confetti(innerWidth/2, innerHeight*.72); });
-
-    // Arranque
     paint(); poncho(DP.welcome[0]);
   </script>
 </body>
